@@ -1,0 +1,67 @@
+// 1. Function updatePerson(id, person)
+let people = [
+    { id: 1, name: "Alice", age: 20 },
+    { id: 2, name: "Bob", age: 25 },
+    { id: 3, name: "Charlie", age: 30 }
+];
+
+function updatePerson(id, newData) {
+    for (let i = 0; i < people.length; i++) {
+        if (people[i].id === id) {
+            people[i] = { ...people[i], ...newData };  
+            return true;
+        }
+    }
+    return false; 
+}
+
+
+updatePerson(2, { name: "Robert", age: 26 });
+console.log(people);
+
+//2 Function isValidPassword(password)
+
+// function isValidPassword(password) {
+
+//     let upperCount = 0;
+//     let digitCount = 0;
+//     let symbolCount = 0;
+//     let symbols = "_!?*";
+
+//     for (let char of password) {
+//         if (char >= "A" && char <= "Z") {
+//             upperCount++;
+//         }
+//         else if (!isNaN(char) && char !== " ") {
+//             digitCount++;
+//         }
+//         else if (symbols.includes(char)) {
+//             symbolCount++;
+//         }
+//     }
+
+//     return upperCount >= 3 && digitCount >= 1 && symbolCount >= 1;
+// }
+
+
+// console.log(isValidPassword("AAAb1*"));  
+// console.log(isValidPassword("abc12"));   
+
+// 3.Function areValuesUnique(arr)
+
+// function areValuesUnique(arr) {
+//     let seen = [];
+
+//     for (let num of arr) {
+//         if (seen.includes(num)) {
+//             return false;  
+//         }
+//         seen.push(num);
+//     }
+
+//     return true;
+// }
+
+
+// console.log(areValuesUnique([1, 2, 3, 4]));       
+// console.log(areValuesUnique([1, 2, 3, 2]));       
